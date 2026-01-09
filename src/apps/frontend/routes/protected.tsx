@@ -3,6 +3,7 @@ import toast from 'react-hot-toast';
 import { Outlet, useNavigate } from 'react-router-dom';
 
 import routes from 'frontend/constants/routes';
+import TaskDetailsPage from 'frontend/pages/tasks/task-details.page';
 import { useAccountContext, useAuthContext } from 'frontend/contexts';
 import { Dashboard, NotFound } from 'frontend/pages';
 import AppLayout from 'frontend/pages/app-layout/app-layout';
@@ -34,6 +35,8 @@ export const protectedRoutes = [
     element: <App />,
     children: [
       { path: '', element: <Dashboard /> },
+      { path: 'dashboard', element: <Dashboard /> },
+      { path: 'tasks/:taskId', element: <TaskDetailsPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },
